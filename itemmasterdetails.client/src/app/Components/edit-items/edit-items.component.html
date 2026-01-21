@@ -1,0 +1,112 @@
+<div class="container mt-5">
+  <!-- Update Item Form -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Update Item</h4>
+    </div>
+    <div class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-3">
+          <label for="name" class="form-label">Name</label>
+          <input [(ngModel)]="itemObj.name" type="text" id="name" name="name"
+                 class="form-control" placeholder="Enter Item Name">
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label for="itemNumber" class="form-label">Item Number</label>
+          <input [(ngModel)]="itemObj.itemNumber" type="text" id="itemNumber"
+                 name="itemNumber" class="form-control" placeholder="Enter Item Number">
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label for="color" class="form-label">Color</label>
+          <input [(ngModel)]="itemObj.color" type="text" id="color" name="color"
+                 class="form-control" placeholder="Enter Color">
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label for="size" class="form-label">Size</label>
+          <input [(ngModel)]="itemObj.size" type="number" id="size" name="size"
+                 class="form-control">
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6 col-lg-3">
+          <label for="standardCost" class="form-label">Standard Cost</label>
+          <input [(ngModel)]="itemObj.standardCost" type="number" id="standardCost"
+                 name="standardCost" class="form-control" step="0.01">
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label for="listPrice" class="form-label">List Price</label>
+          <input [(ngModel)]="itemObj.listPrice" type="number" id="listPrice"
+                 name="listPrice" class="form-control" step="0.01">
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label for="weight" class="form-label">Weight</label>
+          <input [(ngModel)]="itemObj.weight" type="number" id="weight" name="weight"
+                 class="form-control" step="0.01">
+        </div>
+        <div class="col-md-6 col-lg-3 d-flex align-items-end">
+          <button (click)="addItem()" class="btn btn-primary w-100">Add Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item List Table -->
+  <div *ngIf="itemList.length > 0" class="card mt-4 shadow-sm">
+    <div class="card-header bg-secondary text-white">
+      <h4 class="mb-0">Item List</h4>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Item Name</th>
+            <th>Item Number</th>
+            <th>Color</th>
+            <th>Standard Cost</th>
+            <th>List Price</th>
+            <th>Size</th>
+            <th>Weight</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of itemList">
+            <td>{{ item.name }}</td>
+            <td>{{ item.itemNumber }}</td>
+            <td>{{ item.color }}</td>
+            <td>{{ item.standardCost | currency }}</td>
+            <td>{{ item.listPrice | currency }}</td>
+            <td>{{ item.size }}</td>
+            <td>{{ item.weight }}</td>
+            <td>
+              <button (click)="deleteItem(item)" class="btn btn-danger btn-sm">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Item Category Form -->
+  <div class="card mt-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Item Category</h4>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-9">
+          <label for="CategoryName" class="form-label">Category Name</label>
+          <input [(ngModel)]="itemCategory.name" type="text" name="name"
+                 class="form-control" placeholder="Enter Category Name">
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <button (click)="updateItemCategory()" class="btn btn-primary w-100">
+            Update Item Category
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
